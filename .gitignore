@@ -1,0 +1,7 @@
+appsettings.json
+bin
+obj
+node_modules
+.svelte-kit
+.vscode
+Migrations/*

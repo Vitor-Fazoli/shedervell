@@ -1,0 +1,57 @@
+@import 'tailwindcss';
+
+@theme {
+    --color-primary: #be123c;
+    --color-background: black;
+}
+
+@layer utilities {
+    @keyframes shine {
+        0% {
+            background-position: 200% 0;
+        }
+
+        100% {
+            background-position: -200% 0;
+        }
+    }
+
+    .animate-shine {
+        animation: shine 5s linear infinite;
+    }
+}
+
+img {
+    image-rendering: pixelated
+}
+
+* {
+    font-family: "Gemunu Libre", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 600;
+    font-style: normal;
+}
+
+input:focus {
+    text-decoration: none;
+    outline: none;
+}
+
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: black;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: black;
+    border: 2px solid #1f1f1f;
+    border-radius: 0;
+}
+
+html {
+    scrollbar-color: #be123c black;
+    scrollbar-width: thin;
+}
