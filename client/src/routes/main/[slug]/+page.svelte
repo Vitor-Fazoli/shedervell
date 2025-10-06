@@ -6,6 +6,7 @@
 	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
 	import Battle from '$lib/components/Battle.svelte';
+	import Chat from '$lib/components/Chat.svelte';
 
 	const character_id = get(page).params.slug;
 
@@ -80,11 +81,12 @@
 	});
 </script>
 
-<div class="bg-background flex h-screen w-screen">
+<div class="bg-background flex h-full w-screen">
 	<main class="flex h-full w-full flex-grow">
 		<Sidebar></Sidebar>
 		<div class="h-full w-auto flex-grow">
 			<Battle></Battle>
+			<Chat class="w-1/2" user={characters.find((c) => c.id == character_id)}></Chat>
 		</div>
 	</main>
 </div>

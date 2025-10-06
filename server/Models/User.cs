@@ -11,4 +11,6 @@ public class User
     public ICollection<UserProfile>? UserProfiles { get; set; }
     public ICollection<Character>? Characters { get; set; }
     public int MaxCharacters { get; set; } = 2;
+    public Boolean Elite { get; set; } = false;
+    public DateTime? EliteExpiration { get; set; }
 }

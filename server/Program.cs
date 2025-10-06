@@ -16,6 +16,18 @@ public class Program
     {
         var builder = WebApplication.CreateBuilder(args);
 
+        builder.Services.AddSignalR();
+        builder.Services.AddCors(options =>
+        {
+            options.AddDefaultPolicy(policy =>
+            {
+                policy.WithOrigins("http://localhost:5173")
+                    .AllowAnyHeader()
+                    .AllowAnyMethod()
+                    .AllowCredentials();
+            });
+        });
+
         builder.Services.AddOptions<JwtSettings>()
         .Bind(builder.Configuration.GetSection("JwtSettings"))
         .ValidateDataAnnotations()
@@ -122,6 +134,9 @@ public class Program
 
         var app = builder.Build();
 
+        app.UseCors();
+        app.MapHub<Hubs.ChatHub>("/chathub");
+
         if (app.Environment.IsDevelopment())
         {
             app.UseSwagger();
@@ -130,7 +145,6 @@ public class Program
 
         app.UseHttpsRedirection();
 
-        // ORDEM IMPORTANTE!
         app.UseAuthentication(); // Primeiro Authentication
         app.UseAuthorization();  // Depois Authorization
 

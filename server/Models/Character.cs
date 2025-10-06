@@ -19,9 +19,18 @@ public class Character
     public int Vigor { get; set; }
     public int Wisdom { get; set; }
 
+    // Stats
     public int LifeMax { get; set; }
     public float Resistence { get; set; } = 0;
     public int Armor { get; set; } = 0;
     public float DodgeChance { get; set; } = 0;
-    public int Gold { get; set; } = 100;
+    public int Aggro { get; set; } = 0;
+
+    // Professions
+    public int Mining { get; set; } = 1;
+    public int Woodcutting { get; set; } = 1;
+    public int Herborism { get; set; } = 1;
+
+    // Currency
+    public int Dolores { get; set; } = 100; // Money in game
 }

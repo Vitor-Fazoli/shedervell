@@ -3,6 +3,7 @@
 	import Tooltip from '$lib/components/Tooltip.svelte';
 	import Icon from '$lib/components/ItemSlot.svelte';
 	import { goto } from '$app/navigation';
+	import Chat from '$lib/components/Chat.svelte';
 
 	$: characters = [
 		{
